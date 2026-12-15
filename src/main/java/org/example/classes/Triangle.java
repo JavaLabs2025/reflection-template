@@ -1,10 +1,25 @@
 package org.example.classes;
 
-public class Triangle implements Shape {
-    private double sideA;
-    private double sideB;
-    private double sideC;
+import org.example.generator.Generatable;
+import org.example.generator.Validator;
 
+public class Triangle implements Shape {
+    private final double sideA;
+    private final double sideB;
+    private final double sideC;
+
+    public double getSideA() {
+        return this.sideA;
+    }
+
+    public double getSideB() {
+        return this.sideB;
+    }
+
+    public double getSideC() {
+        return this.sideC;
+    }
+    @Generatable(validator = TriangleValidator.class)
     public Triangle(double sideA, double sideB, double sideC) {
         this.sideA = sideA;
         this.sideB = sideB;
@@ -22,3 +37,4 @@ public class Triangle implements Shape {
         return sideA + sideB + sideC;
     }
 }
+
