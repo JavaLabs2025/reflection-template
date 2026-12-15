@@ -143,4 +143,46 @@ class PrimitivesTest {
         }
         assertFalse(allSame, "Generator seems to return constant value for " + clazz);
     }
+    @Test
+    void string_returnsString() throws Exception {
+        Object result = generator.generateValueOfType(String.class);
+        assertInstanceOf(String.class, result);
+    }
+
+    @Test
+    void string_isNotEmpty() throws Exception {
+        String s = (String) generator.generateValueOfType(String.class);
+        assertFalse(s.isEmpty(), "generated string must not be empty");
+    }
+
+    @Test
+    void string_lengthInExpectedRange() throws Exception {
+        String s = (String) generator.generateValueOfType(String.class);
+        assertTrue(s.length() >= 1 && s.length() <= 8,
+                "string length must be in [1..8], but was " + s.length());
+    }
+
+    @Test
+    void string_containsOnlyLowercaseLatinLetters() throws Exception {
+        String s = (String) generator.generateValueOfType(String.class);
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            assertTrue(c >= 'a' && c <= 'z',
+                    "char at index " + i + " must be in [a..z], but was '" + c + "'");
+        }
+    }
+
+    @Test
+    void stringGeneration_producesDifferentValues() throws Exception {
+        String first = (String) generator.generateValueOfType(String.class);
+        boolean allSame = true;
+        for (int i = 0; i < 200; i++) {
+            String next = (String) generator.generateValueOfType(String.class);
+            if (!first.equals(next)) {
+                allSame = false;
+                break;
+            }
+        }
+        assertFalse(allSame, "Generator seems to return constant string");
+    }
 }

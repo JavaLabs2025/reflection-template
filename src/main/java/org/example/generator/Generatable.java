@@ -6,9 +6,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.TYPE, ElementType.FIELD, ElementType.PARAMETER})
+@Target({ElementType.CONSTRUCTOR})
 public @interface Generatable {
-    Class<?> value();
-
-    String field() default "";
+    Class<? extends Validator> validator() default Validator.class;
 }
